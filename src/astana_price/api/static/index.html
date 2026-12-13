@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оценка стоимости квартиры в Астане</title>
+  <meta name="description" content="Оценка рыночной стоимости квартиры в Астане по её характеристикам.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B7285'/%3E%3Cpath d='M8 24V13l8-6 8 6v11h-5v-7h-6v7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script>
+    /* Apply the saved theme before first paint to avoid a flash. */
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) { /* storage unavailable: follow the system theme */ }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#form-title">Перейти к форме</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M8 24V13l8-6 8 6v11h-5v-7h-6v7z"/></svg>
+        <span class="brand-name">Astana Price Estimator</span>
+      </div>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Переключить тему" title="Переключить тему">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="data-banner" class="banner" role="note" hidden></div>
+
+  <main class="container">
+    <section class="intro">
+      <h1>Сколько стоит квартира в Астане</h1>
+      <p>Укажите характеристики квартиры, и модель оценит её рыночную цену и покажет вероятный диапазон.</p>
+    </section>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="form-title">
+        <div class="card-head">
+          <h2 id="form-title">Характеристики</h2>
+          <div class="card-actions">
+            <button id="fill-example" class="link-button" type="button">Заполнить пример</button>
+            <button id="reset-form" class="link-button" type="button">Сбросить</button>
+          </div>
+        </div>
+
+        <form id="estimate-form" novalidate>
+          <div class="grid">
+            <div class="field span-2">
+              <label for="district">Район</label>
+              <select id="district" name="district" required aria-describedby="district-error"></select>
+              <p class="error" id="district-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="total_area_m2">Общая площадь, м²</label>
+              <input id="total_area_m2" name="total_area_m2" type="number" inputmode="decimal" step="0.1" min="15" max="400" required aria-describedby="total_area_m2-hint total_area_m2-error">
+              <p class="hint" id="total_area_m2-hint">от 15 до 400</p>
+              <p class="error" id="total_area_m2-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="kitchen_area_m2">Площадь кухни, м²</label>
+              <input id="kitchen_area_m2" name="kitchen_area_m2" type="number" inputmode="decimal" step="0.1" min="3" max="100" required aria-describedby="kitchen_area_m2-hint kitchen_area_m2-error">
+              <p class="hint" id="kitchen_area_m2-hint">меньше общей площади</p>
+              <p class="error" id="kitchen_area_m2-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="rooms">Комнат</label>
+              <input id="rooms" name="rooms" type="number" inputmode="numeric" step="1" min="1" max="10" required aria-describedby="rooms-error">
+              <p class="error" id="rooms-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="year_built">Год постройки</label>
+              <input id="year_built" name="year_built" type="number" inputmode="numeric" step="1" required aria-describedby="year_built-hint year_built-error">
+              <p class="hint" id="year_built-hint"></p>
+              <p class="error" id="year_built-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="floor">Этаж</label>
+              <input id="floor" name="floor" type="number" inputmode="numeric" step="1" min="1" max="60" required aria-describedby="floor-error">
+              <p class="error" id="floor-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="floors_total">Этажей в доме</label>
+              <input id="floors_total" name="floors_total" type="number" inputmode="numeric" step="1" min="1" max="60" required aria-describedby="floors_total-error">
+              <p class="error" id="floors_total-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="building_type">Тип дома</label>
+              <select id="building_type" name="building_type" required aria-describedby="building_type-error"></select>
+              <p class="error" id="building_type-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="condition">Состояние</label>
+              <select id="condition" name="condition" required aria-describedby="condition-error"></select>
+              <p class="error" id="condition-error" role="alert"></p>
+            </div>
+
+            <div class="field span-2">
+              <label class="switch" for="has_parking">
+                <input id="has_parking" name="has_parking" type="checkbox" role="switch">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span>Есть парковочное место</span>
+              </label>
+            </div>
+          </div>
+
+          <button id="submit-button" class="primary-button" type="submit">Оценить стоимость</button>
+        </form>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title" aria-live="polite" aria-busy="false">
+        <h2 id="result-title">Результат</h2>
+
+        <div id="state-empty" class="state">
+          <p class="state-title">Оценка пока не выполнена</p>
+          <p>Заполните форму и нажмите «Оценить стоимость» или начните с примера.</p>
+        </div>
+
+        <div id="state-loading" class="state" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="state-title">Считаем…</p>
+        </div>
+
+        <div id="state-error" class="state state-error" role="alert" hidden>
+          <p class="state-title">Не удалось получить оценку</p>
+          <p id="error-message"></p>
+          <button id="retry-button" class="link-button" type="button">Повторить</button>
+        </div>
+
+        <div id="state-result" hidden>
+          <p class="result-label">Оценочная стоимость</p>
+          <p class="price"><span id="price-value">0</span><span class="currency"> ₸</span></p>
+          <p class="per-m2"><span id="price-per-m2">0</span> ₸ за м²</p>
+
+          <div class="range" aria-label="Диапазон цены">
+            <div class="range-track">
+              <div class="range-fill"></div>
+              <div id="range-marker" class="range-marker"></div>
+            </div>
+            <div class="range-labels">
+              <div><span class="range-caption">Минимум</span><strong id="price-low">0</strong></div>
+              <div class="right"><span class="range-caption">Максимум</span><strong id="price-high">0</strong></div>
+            </div>
+            <p class="hint">Диапазон показывает, где с вероятностью около 80% окажется цена.</p>
+          </div>
+
+          <div class="chart-block">
+            <h3>Цена за м²: ваша квартира и средние по районам</h3>
+            <div class="chart-wrap"><canvas id="district-chart" role="img" aria-label="Столбчатая диаграмма средней цены за квадратный метр по районам и оценка для вашей квартиры"></canvas></div>
+            <p id="chart-fallback" class="hint" hidden>Диаграмма недоступна: не удалось загрузить Chart.js.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-notice" class="footer-notice"></p>
+      <p class="footer-meta">
+        <strong>Astana Price Estimator</strong>
+        <a href="https://github.com/yamuratoj-prog/astana-apartment-price" target="_blank" rel="noopener">GitHub</a>
+        <span id="footer-model"></span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

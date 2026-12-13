@@ -1,0 +1,97 @@
+{
+  "data_source_label": "SYNTHETIC DEMO DATA",
+  "is_synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA: the model was trained on artificially generated data. Metrics and prices are NOT real-world performance until it is trained on real data.",
+  "generated_at": "2026-12-09T12:33:22+00:00",
+  "n_rows_total": 5000,
+  "n_train": 4000,
+  "n_test": 1000,
+  "cv_folds": 5,
+  "selection_criterion": "lowest mean cross-validated MAE (KZT)",
+  "best_model": "LightGBM",
+  "models": {
+    "Ridge": {
+      "cv": {
+        "mae_kzt": {
+          "mean": 4365253.723119671,
+          "std": 146219.87641484188
+        },
+        "mape_pct": {
+          "mean": 7.87255232256756,
+          "std": 0.18532695252167525
+        },
+        "rmse_kzt": {
+          "mean": 7185093.58567173,
+          "std": 385913.95955612086
+        },
+        "r2": {
+          "mean": 0.9094576154651082,
+          "std": 0.011732541518409223
+        }
+      },
+      "test": {
+        "mae_kzt": 4276982.30864889,
+        "mape_pct": 7.837909458843202,
+        "rmse_kzt": 6543402.886783898,
+        "r2": 0.9297923853834527
+      }
+    },
+    "RandomForest": {
+      "cv": {
+        "mae_kzt": {
+          "mean": 4947289.71023495,
+          "std": 132628.28179182255
+        },
+        "mape_pct": {
+          "mean": 9.095574308735461,
+          "std": 0.21767672577161382
+        },
+        "rmse_kzt": {
+          "mean": 7180229.816028379,
+          "std": 249084.22117007783
+        },
+        "r2": {
+          "mean": 0.909724673109119,
+          "std": 0.00888534743062064
+        }
+      },
+      "test": {
+        "mae_kzt": 4948077.297429756,
+        "mape_pct": 9.164753624356944,
+        "rmse_kzt": 7078215.617683532,
+        "r2": 0.917846802527815
+      }
+    },
+    "LightGBM": {
+      "cv": {
+        "mae_kzt": {
+          "mean": 3759760.7329391344,
+          "std": 114356.7098914392
+        },
+        "mape_pct": {
+          "mean": 6.875045885196852,
+          "std": 0.22657682090417328
+        },
+        "rmse_kzt": {
+          "mean": 5575186.39847621,
+          "std": 316461.11805618345
+        },
+        "r2": {
+          "mean": 0.9453758221914716,
+          "std": 0.00780244780531692
+        }
+      },
+      "test": {
+        "mae_kzt": 3702077.631332424,
+        "mape_pct": 6.802964016684291,
+        "rmse_kzt": 5560107.026932147,
+        "r2": 0.9493075597461182
+      }
+    }
+  },
+  "prediction_interval": {
+    "nominal_coverage": 0.8,
+    "empirical_coverage": 0.812,
+    "mean_width_kzt": 17908072.40769457
+  }
+}

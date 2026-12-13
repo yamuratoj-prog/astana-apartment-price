@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+# Real data must never be committed by accident (the synthetic sample is allowed).
+data/raw/
+data/private/
+# Trained model binaries are rebuilt with `make train` (the Docker build does it for you).
+models/*
+!models/.gitkeep
+
+.idea/
