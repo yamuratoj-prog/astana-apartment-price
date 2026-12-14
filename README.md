@@ -302,17 +302,4 @@ astana-price-estimator/
 | `Model artifacts missing` at startup | Train first: `python -m astana_price.train` |
 | Chart is empty | Chart.js loads from a CDN; check your internet connection |
 
-## Talking about it in an interview
-
-* **Problem.** Estimate an apartment's price from basic characteristics and give a range, not just one number,
-  because a single number without any uncertainty is misleading.
-* **Data.** A documented CSV schema with a strict validator, so real data can be dropped in later. For the demo I
-  generated synthetic data with believable price logic and labelled it everywhere to avoid passing it off as real.
-* **Model.** I compared Ridge, RandomForest and LightGBM with 5-fold CV on `log(price)`. LightGBM won and handles
-  categorical and interacting features well. Two quantile models give the 80% interval, and I checked its
-  coverage after the first version turned out to be too narrow.
-* **Serving.** FastAPI with Pydantic validation, the sklearn pipeline loaded once at startup, one error format,
-  a framework-free UI, a multi-stage Docker image with a non-root user, CI with lint, tests and an image build.
-* **Next steps.** Real dated data with a time split, location features, conformal intervals, monitoring, and a
-  public deployment.
 
